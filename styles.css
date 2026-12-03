@@ -1,0 +1,277 @@
+/* SnapCart site: same build as the Qwitz site (Geist Serif, liquid glass header in main.js), in the warm
+   near-black of the SnapCart app icon (#221E1F) with its white cart and gray scan corners. */
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('fonts/GeistSerif-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+/* Poppins SemiBold (SIL OFL, fonts/OFL-Poppins.txt), basic Latin only: just for the "SnapCart" wordmark. */
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-SemiBold-subset.woff') format('woff');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+/* Georgia scaled to Geist Serif's metrics, so text does not shift when the font arrives. */
+@font-face {
+  font-family: 'Geist Serif Fallback';
+  src: local('Georgia');
+  font-weight: 100 900; font-style: normal;
+  size-adjust: 102.64%; ascent-override: 98.4%; descent-override: 28.3%; line-gap-override: 0%;
+}
+
+:root {
+  --ink: #0b1a2c;
+  --ink-2: #26384f;
+  --muted: #56677f;
+  --bg: #f3f8fc;
+  --shell: 1200px;
+  --pad: clamp(18px, 4vw, 40px);
+  --ease-s: cubic-bezier(.65, 0, .35, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --font: 'Geist Serif', 'Geist Serif Fallback', Georgia, serif;
+  --glass-tint: .1;
+  /* The icon's warm near-black, lighter at the top. */
+  --gray: #221e1f;
+  --page: linear-gradient(180deg, #3a3435 0, #262122 640px, #1a1617 100%);
+  --on-gray: #fff;
+  --on-gray-2: rgba(255, 255, 255, .82);
+  --on-gray-muted: rgba(255, 255, 255, .6);
+  --hairline: rgba(255, 255, 255, .14);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); background-color: var(--gray); color: var(--on-gray); font: 17px/1.6 var(--font); font-synthesis: none; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 8px; }
+.shell { max-width: var(--shell); margin: 0 auto; padding: 0 var(--pad); }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: #fff; color: var(--ink); padding: 10px 16px; border-radius: 10px; transition: top .2s var(--ease-s); }
+.skip:focus { top: 12px; }
+
+/* ——— Glass ——— frosted surface; the header becomes liquid glass in Chromium (main.js adds .lg-on). */
+.glass {
+  position: relative; isolation: isolate;
+  background: rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 18px 40px -18px rgba(0, 0, 0, .45);
+}
+.glass.lg-on { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, var(--glass-tint)); border-color: transparent; }
+.glass > .lg-inner { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+.glass > .lg-clone { display: none; }
+/* Before main.js runs, the header already wears the liquid tint and blur, so only the edge refraction appears later. */
+.topbar__inner.glass:not(.lg-on) { background: rgba(255, 255, 255, var(--glass-tint)); border-color: transparent; -webkit-backdrop-filter: blur(8px) saturate(1.4) brightness(1.05); backdrop-filter: blur(8px) saturate(1.4) brightness(1.05); }
+.liquid-ok .topbar__inner.glass:not(.lg-on) { -webkit-backdrop-filter: blur(.8px) saturate(1.75); backdrop-filter: blur(.8px) saturate(1.75); }
+
+/* ——— Buttons ——— */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px; border: 0; font: 400 16px/1 var(--font); text-decoration: none; cursor: pointer; transition: background-color .3s var(--ease-s), color .3s var(--ease-s), box-shadow .3s var(--ease-s), transform .25s var(--ease-s); }
+.btn:active { transform: scale(.97); }
+.btn--primary { background: #fff; color: var(--ink); }
+/* Hover: the dark button turns to frosted glass (white tint, blurred backdrop, bright hairline). */
+.btn--primary { box-shadow: inset 0 0 0 1px transparent; }
+.btn--primary:hover { background: rgba(255, 255, 255, .12); color: #fff; -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), 0 10px 28px -12px rgba(0, 0, 0, .5); }
+.btn--small { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.btn--store { min-height: 58px; padding: 0 26px 0 20px; gap: 10px; font: 500 21px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.01em; } /* Apple's badge typeface, not the page serif */
+.btn--store span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+.btn--store small { font-size: 11.5px; font-weight: 400; letter-spacing: 0; opacity: .85; margin-bottom: 2px; }
+/* Not in the store yet: the button stays white and doesn't react. */
+.btn--store[aria-disabled="true"] { cursor: default; }
+.btn--store[aria-disabled="true"]:hover { background: #fff; color: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transform: none; }
+
+/* ——— Header ——— */
+.topbar { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; padding: 0 12px; }
+.topbar__inner { max-width: 1180px; margin: 0 auto; height: 62px; padding: 0 10px 0 14px; display: flex; align-items: center; gap: 18px; border-radius: 999px; }
+.topbar__logo { display: inline-flex; align-items: center; gap: 11px; padding-left: 6px; text-decoration: none; font-size: 24px; letter-spacing: -.015em; }
+.topbar__logo span { font: 600 22px/1 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -.02em; }
+.topbar__logo img { width: 31px; height: 36px; }
+.topbar__nav { display: flex; gap: 4px; margin-left: auto; }
+.topbar__nav a { padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--on-gray-2); font-size: 15px; transition: background-color .25s var(--ease-s); }
+.topbar__nav a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.topbar__cta { white-space: nowrap; flex-shrink: 0; }
+/* Phones and narrow windows: the links fold into a menu button (main.js) with a glass panel under the bar. */
+.topbar__toggle { display: none; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12); cursor: pointer; position: relative; transition: background-color .25s var(--ease-s); }
+.topbar__toggle:hover { background: rgba(255, 255, 255, .2); }
+.topbar__toggle span { position: absolute; left: 13px; right: 13px; height: 1.5px; border-radius: 2px; background: #fff; transition: transform .3s var(--ease-s); }
+.topbar__toggle span:first-child { top: 18px; }
+.topbar__toggle span:last-child { top: 24.5px; }
+.topbar__toggle[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+.topbar__toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+.topbar__menu { max-width: 1180px; margin: 8px auto 0; padding: 8px; border-radius: 26px; display: grid; gap: 2px; background: rgba(42, 37, 38, .88); }
+.topbar__menu[hidden] { display: none; }
+.topbar__menu a { padding: 13px 16px; border-radius: 18px; text-decoration: none; color: var(--on-gray); font-size: 18px; transition: background-color .25s var(--ease-s); }
+.topbar__menu a:hover, .topbar__menu a[aria-current="page"] { background: rgba(255, 255, 255, .12); }
+@media (max-width: 760px) {
+  .topbar__nav { display: none; }
+  .topbar__cta { margin-left: auto; }
+  .topbar__toggle { display: block; }
+  .topbar__inner { gap: 10px; padding-right: 9px; }
+}
+@media (min-width: 761px) { .topbar__menu { display: none !important; } }
+
+/* ——— Hero ——— fills the first screen: a soft light at the top of the gray, film grain. */
+.hero {
+  position: relative; isolation: isolate; color: #fff;
+  min-height: max(100svh, 720px); padding: 120px 0 80px; display: flex; align-items: center;
+  --hero-fade: linear-gradient(to bottom, #000 calc(100% - 260px), rgba(0, 0, 0, .7) calc(100% - 170px), rgba(0, 0, 0, .3) calc(100% - 80px), transparent);
+}
+.hero::before, .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: var(--hero-fade); mask-image: var(--hero-fade); }
+.hero::before { z-index: -2; background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 70%); }
+/* Film grain over the gray. */
+.hero::after {
+  z-index: -1; opacity: .22; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncG type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncB type='linear' slope='2.1' intercept='-0.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 200px 200px;
+}
+.hero__grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.pill { display: inline-block; margin: 0 0 22px; padding: 7px 14px; border-radius: 999px; font-size: 14px; color: var(--on-gray); }
+.hero h1 { margin: 0 0 20px; font-size: clamp(48px, 7vw, 92px); line-height: 1; font-weight: 400; letter-spacing: -.03em; text-shadow: 0 4px 30px rgba(0, 0, 0, .25); }
+/* "with friends.": a softer gray under the white first line. */
+.hero h1 em { font-style: normal; display: block; color: rgba(255, 255, 255, .55); text-shadow: none; }
+.hero__lead { margin: 0 0 32px; max-width: 30em; font-size: clamp(18px, 1.7vw, 22px); color: var(--on-gray-2); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Three iPhones with real app screens (device included in the image): the receipt scan in front, two fanned out behind.
+   The width also follows the screen height, so the hero stays within one screen. */
+.hero__phones { position: relative; justify-self: center; width: min(560px, 100%, max(340px, (100svh - 210px) * .9)); aspect-ratio: 560 / 620; margin: 0; }
+.phone { position: absolute; margin: 0; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45)) drop-shadow(0 8px 14px rgba(0, 0, 0, .3)); }
+.phone--front { z-index: 2; width: 51%; left: 24.5%; top: 0; }
+.phone--back { z-index: 1; width: 44%; top: 9%; filter: brightness(.9) drop-shadow(0 24px 34px rgba(0, 0, 0, .45)); }
+.phone--left { left: 0; transform: rotate(-6deg); }
+.phone--right { right: 0; transform: rotate(6deg); }
+
+/* ——— How it works ——— its own screen under the hero: a big heading, then one wide glass panel per step,
+   with the app screen rising from the bottom edge of the panel. */
+.how { padding: clamp(96px, 12vw, 150px) 0 clamp(96px, 12vw, 140px); }
+.how__head { max-width: 760px; margin: 0 auto clamp(48px, 7vw, 80px); text-align: center; }
+.how h2, .features h2 { margin: 0 0 20px; font-size: clamp(44px, 6.4vw, 84px); line-height: 1; font-weight: 400; letter-spacing: -.03em; }
+.how h2 em, .features h2 em { font-style: normal; display: block; color: rgba(255, 255, 255, .55); }
+.how__lead { margin: 0 auto; max-width: 30em; font-size: clamp(18px, 1.6vw, 21px); color: var(--on-gray-2); text-wrap: balance; }
+.how__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 2.4vw, 28px); }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px; padding: 0 clamp(28px, 6vw, 88px); border-radius: 36px; overflow: hidden; background: rgba(255, 255, 255, .06); }
+.step:nth-child(even) .step__text { order: 2; }
+.step__text { padding: 56px 0; max-width: 440px; }
+.step__num { display: block; margin-bottom: 18px; font-size: 15px; letter-spacing: .12em; color: var(--on-gray-muted); font-variant-numeric: tabular-nums; }
+.step h3 { margin: 0 0 14px; font-size: clamp(34px, 3.8vw, 50px); line-height: 1.05; font-weight: 400; letter-spacing: -.025em; }
+.step__text p { margin: 0; color: var(--on-gray-2); font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; }
+.step__phone { align-self: end; justify-self: center; width: min(300px, 100%); height: 420px; margin-top: 56px; padding: 8px 8px 0; overflow: hidden; border-radius: 46px 46px 0 0; background: #110f10; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 30px 60px -20px rgba(0, 0, 0, .6); }
+.step__phone img { width: 100%; height: auto; border-radius: 38px 38px 0 0; }
+.how__cta { display: flex; justify-content: center; margin-top: clamp(40px, 6vw, 64px); }
+
+/* ——— Support, privacy and terms pages ——— a soft light at the top of the gray, the text on a dark glass card
+   in the app's gray, like the How it works panels. */
+.doc-hero { position: relative; isolation: isolate; padding: 116px 0 40px; }
+.doc-hero::before { content: ''; position: absolute; inset: 0 0 auto; height: 520px; z-index: -1; background: radial-gradient(ellipse 80% 70% at 50% 0%, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 70%); }
+.doc { max-width: 780px; margin: 0 auto; padding: clamp(26px, 5vw, 56px); border-radius: 28px; background: rgba(255, 255, 255, .06); border-color: var(--hairline); color: var(--on-gray-2); font-size: 16.5px; line-height: 1.65; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .55); }
+.doc h1 { margin: 0 0 18px; color: #fff; font-size: clamp(36px, 5vw, 52px); line-height: 1.05; font-weight: 400; letter-spacing: -.025em; }
+.doc h2 { margin: 2em 0 .5em; color: #fff; font-size: 25px; line-height: 1.2; font-weight: 400; letter-spacing: -.01em; }
+.doc h3 { margin: 1.6em 0 .4em; color: #fff; font-size: 19px; font-weight: 400; }
+.doc p, .doc ul, .doc ol { margin: 0 0 1em; }
+.doc ul, .doc ol { padding-left: 1.3em; }
+.doc li { margin-bottom: .45em; }
+.doc li::marker { color: var(--on-gray-muted); }
+.doc strong { font-weight: 400; color: #fff; }
+.doc a { color: #fff; text-decoration-color: rgba(255, 255, 255, .45); text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; transition: text-decoration-color .2s var(--ease-s); }
+.doc a:hover { text-decoration-color: #fff; }
+.table-wrap { overflow-x: auto; margin: 0 0 1em; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.doc th, .doc td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.doc th { color: var(--on-gray-muted); font-weight: 400; }
+.doc td { color: var(--on-gray-2); }
+.topbar__nav a[aria-current="page"] { background: rgba(255, 255, 255, .14); color: #fff; }
+
+/* ——— Footer ——— */
+.footer { padding: 28px 0 36px; color: var(--on-gray-muted); font-size: 14px; }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer a { text-decoration: none; }
+.footer a:hover { color: #fff; }
+
+/* ——— Smaller screens ——— */
+@media (max-width: 960px) {
+  .hero { padding-top: 120px; padding-bottom: 80px; min-height: 0; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__phones { margin-top: 24px; width: min(480px, 100%); }
+  .step { grid-template-columns: 1fr; gap: 0; text-align: center; }
+  .step:nth-child(even) .step__text { order: 0; }
+  .step__text { margin: 0 auto; padding: 48px 0 0; }
+  .step__phone { margin-top: 36px; width: min(280px, 100%); height: 360px; }
+}
+@media (max-width: 640px) {
+  :root { --pad: 16px; }
+  .hero { padding-top: 100px; padding-bottom: 56px; }
+  .pill { margin-bottom: 18px; font-size: 13px; padding: 6px 12px; }
+  .hero h1 { font-size: clamp(50px, 15.5vw, 76px); line-height: .98; letter-spacing: -.035em; margin-bottom: 18px; }
+  .hero__lead { font-size: 19px; line-height: 1.5; margin-bottom: 26px; }
+  .btn--store { min-height: 56px; }
+  /* Both store buttons side by side, equally wide. */
+  .hero__actions { flex-wrap: nowrap; gap: 10px; }
+  .hero__actions .btn--store { flex: 1 1 0; min-width: 0; padding: 0 12px; gap: 8px; font-size: 17px; }
+  .hero__actions .btn--store small { font-size: 10px; }
+  .hero__phones { margin-top: 16px; width: calc(100% - 16px); } /* room for the tilted back phones */
+  .phone--front { width: 54%; left: 23%; }
+  .phone--back { width: 44%; }
+  .how { padding-top: 88px; }
+  .how__head { text-align: left; }
+  .how__lead { text-wrap: pretty; }
+  .step { padding: 0 22px; border-radius: 28px; text-align: left; }
+  .step__text { padding-top: 34px; }
+  .step__num { margin-bottom: 12px; }
+  .step__phone { margin-top: 28px; width: min(250px, 100%); height: 300px; padding: 6px 6px 0; border-radius: 38px 38px 0 0; }
+  .step__phone img { border-radius: 32px 32px 0 0; }
+  .footer__inner { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ——— App screens ——— no App Store screenshots in this repo yet, so the phones show the app's three main
+   screens drawn in HTML (dark mode, iOS system font). Everything inside scales with the phone's width (cqw).
+   To use real screenshots later, swap a .device for an <img> the way the Qwitz site does. */
+.device { container-type: inline-size; aspect-ratio: 574 / 1200; padding: 3.2%; border-radius: 15% / 7.2%; background: linear-gradient(145deg, #3b3738, #151213 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.screen { container-type: inline-size; position: relative; height: 100%; overflow: hidden; border-radius: 12.5% / 5.9%; background: #0e0c0d; color: #fff; font: 400 5cqw/1.3 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.01em; text-align: left; }
+.screen::before { content: ''; position: absolute; z-index: 3; top: 2.4%; left: 50%; width: 30%; height: 4.2%; transform: translateX(-50%); border-radius: 999px; background: #000; } /* Dynamic Island */
+.screen__status { display: flex; justify-content: space-between; padding: 5.2cqw 9cqw 0; font-size: 4.4cqw; font-weight: 600; }
+.screen__status i { font-style: normal; letter-spacing: .1em; opacity: .9; }
+.screen__body { padding: 7cqw 6.5cqw 0; }
+.screen__label { margin: 0 0 1.6cqw; font-size: 3.6cqw; font-weight: 600; letter-spacing: .08em; color: rgba(255, 255, 255, .5); }
+.screen__big { margin: 0; font-size: 13cqw; font-weight: 700; letter-spacing: -.035em; line-height: 1.05; }
+.screen__sub { margin: 1.4cqw 0 0; font-size: 4cqw; color: rgba(255, 255, 255, .55); }
+.screen__card { margin-top: 4.5cqw; padding: 4.5cqw; border-radius: 6cqw; background: #1d1a1b; }
+.bar { height: 2.4cqw; margin-top: 2.6cqw; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: inherit; background: #fff; }
+.row { display: flex; align-items: center; gap: 3cqw; padding: 2.5cqw 0; font-size: 4.4cqw; }
+.row + .row { border-top: 1px solid rgba(255, 255, 255, .08); }
+.row__icon { flex: 0 0 9cqw; height: 9cqw; display: grid; place-items: center; border-radius: 2.6cqw; background: rgba(255, 255, 255, .08); font-size: 5cqw; }
+.row__name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row__name small { display: block; font-size: 3.4cqw; color: rgba(255, 255, 255, .5); }
+.row__amt { font-variant-numeric: tabular-nums; font-weight: 600; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+.split .screen__card { margin-top: 3cqw; padding: 4cqw; }
+.split b { display: block; margin-top: .8cqw; font-size: 5.6cqw; letter-spacing: -.02em; }
+.split span { font-size: 3.4cqw; color: rgba(255, 255, 255, .5); }
+/* Scan screen: a receipt under the camera, inside the icon's scan corners. */
+.screen--scan { background: radial-gradient(ellipse 90% 60% at 50% 42%, #4a4142, #171314 75%); }
+.viewfinder { position: absolute; left: 13%; right: 13%; top: 17%; height: 56%; }
+.viewfinder::before { content: ''; position: absolute; inset: 0; border: 1.4cqw solid rgba(255, 255, 255, .75); border-radius: 7cqw; -webkit-mask: conic-gradient(#000 0 0) 0 0 / 22% 16% no-repeat, conic-gradient(#000 0 0) 100% 0 / 22% 16% no-repeat, conic-gradient(#000 0 0) 0 100% / 22% 16% no-repeat, conic-gradient(#000 0 0) 100% 100% / 22% 16% no-repeat; mask: conic-gradient(#000 0 0) 0 0 / 22% 16% no-repeat, conic-gradient(#000 0 0) 100% 0 / 22% 16% no-repeat, conic-gradient(#000 0 0) 0 100% / 22% 16% no-repeat, conic-gradient(#000 0 0) 100% 100% / 22% 16% no-repeat; }
+.paper { position: absolute; left: 12%; right: 12%; top: 7%; bottom: 7%; padding: 5cqw 4.5cqw; transform: rotate(-3deg); background: #f4f1ec; color: #2a2526; border-radius: 1cqw; box-shadow: 0 3cqw 6cqw rgba(0, 0, 0, .45); font: 600 3.3cqw/1.55 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
+.paper p { margin: 0; display: flex; justify-content: space-between; gap: 2cqw; }
+.paper p.c { justify-content: center; font-weight: 700; margin-bottom: 2.5cqw; }
+.paper hr { border: 0; border-top: .5cqw dashed #a39b9c; margin: 2cqw 0; }
+.scanline { position: absolute; left: 6%; right: 6%; top: 46%; height: .8cqw; border-radius: 999px; background: #fff; box-shadow: 0 0 4cqw 1cqw rgba(255, 255, 255, .55); }
+.shutter { position: absolute; left: 50%; bottom: 7%; width: 20cqw; height: 20cqw; transform: translateX(-50%); border-radius: 50%; border: 1.2cqw solid rgba(255, 255, 255, .9); }
+.shutter::after { content: ''; position: absolute; inset: 1.6cqw; border-radius: 50%; background: #fff; }
+.thumbs { position: absolute; left: 8%; bottom: 9%; display: flex; }
+.thumbs span { width: 9cqw; height: 12cqw; margin-right: -4cqw; border-radius: 1.6cqw; background: #e9e4de; border: .6cqw solid #0e0c0d; }
+.thumbs span:nth-child(2) { transform: rotate(8deg); }
+.screen__hint { position: absolute; left: 0; right: 0; top: 11%; text-align: center; font-size: 4cqw; color: rgba(255, 255, 255, .8); }
+.hero__phones .device { position: absolute; }
+.step__phone .device { padding: 0; border-radius: 0; background: none; box-shadow: none; aspect-ratio: auto; height: auto; }
+.step__phone .screen { aspect-ratio: 554 / 1200; height: auto; border-radius: 38px 38px 0 0; }
+@media (max-width: 640px) { .step__phone .screen { border-radius: 32px 32px 0 0; } }
+
+/* ——— Features ——— a grid of small glass cards under the steps. */
+.features { padding: 0 0 clamp(96px, 12vw, 140px); }
+.features__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); }
+.feature { padding: 30px 30px 32px; border-radius: 28px; background: rgba(255, 255, 255, .06); }
+.feature__icon { display: block; margin-bottom: 18px; font-size: 28px; line-height: 1; }
+.feature h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.15; font-weight: 400; letter-spacing: -.015em; }
+.feature p { margin: 0; color: var(--on-gray-2); font-size: 16.5px; line-height: 1.55; }
+@media (max-width: 960px) { .features__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .features__grid { grid-template-columns: 1fr; } .feature { padding: 24px 22px 26px; border-radius: 24px; } }
