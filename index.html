@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#221e1f" />
+    <title>SnapCart – AI receipt scanner for your groceries</title>
+    <meta name="description" content="Scan your grocery receipts and SnapCart sorts every item into categories, so you know exactly what you spend." />
+    <meta property="og:title" content="SnapCart – AI receipt scanner for your groceries" />
+    <meta property="og:description" content="Scan your grocery receipts and SnapCart sorts every item into categories, so you know exactly what you spend." />
+    <meta property="og:image" content="assets/snapcart-icon-512.png" />
+    <link rel="icon" href="assets/snapcart-icon.svg?v=1" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preload" href="fonts/GeistSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=1" />
+    <!-- Chromium gets the header's liquid glass (main.js). Mark it before the first paint so the header already looks the part. -->
+    <script>if (navigator.userAgentData && navigator.userAgentData.brands.some(function (b) { return /Chromium/.test(b.brand); })) document.documentElement.classList.add('liquid-ok');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar__inner glass">
+        <a class="topbar__logo" href="index.html" aria-label="SnapCart home">
+          <img src="assets/snapcart-mark.svg" alt="" width="34" height="35" />
+          <span>SnapCart</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="support.html">Support</a>
+        </nav>
+        <a class="btn btn--primary btn--small topbar__cta" href="#download">Get the app</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="download">
+        <div class="shell hero__grid">
+          <div class="hero__copy">
+            <p class="pill glass">AI receipt scanner for your groceries</p>
+            <h1>Every receipt, <em>sorted.</em></h1>
+            <p class="hero__lead">Snap a photo of your receipt and SnapCart sorts every item into categories, so you know exactly what your groceries cost before you open your banking app.</p>
+            <div class="hero__actions">
+              <!-- A button links once main.js has its store URL (STORE_URLS); until then it shows but links nowhere. -->
+              <a class="btn btn--primary btn--store" data-store="appStore" aria-disabled="true" aria-label="Download on the App Store (coming soon)">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.54zM14.17 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>
+                <span><small>Download on the</small>App Store</span>
+              </a>
+              <a class="btn btn--primary btn--store" data-store="googlePlay" aria-disabled="true" aria-label="Get it on Google Play (coming soon)">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3c-.3.3-.45.75-.45 1.3v16.8c0 .55.15 1 .45 1.3l.07.06L13.7 12.3v-.2L4.27 2.24l-.07.06zm12.65 13.15-3.15-3.15v-.22l3.15-3.15.07.04 3.73 2.12c1.07.6 1.07 1.6 0 2.2l-3.73 2.12-.07.04zm-.07.04L13.6 12.3 4.2 21.7c.35.37.92.41 1.57.05l11.01-6.26zm0-6.98L5.77 2.25c-.65-.36-1.22-.32-1.57.05l9.4 9.4 3.18-3.19z"/></svg>
+                <span><small>Get it on</small>Google Play</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- The app's three main screens, drawn in HTML (see "App screens" in styles.css). -->
+          <div class="hero__phones" role="img" aria-label="SnapCart on iPhone: scanning a grocery receipt, the items sorted into categories, and this week's spending against a weekly goal">
+            <div class="device phone phone--back phone--left" aria-hidden="true"><div class="screen screen--scan"><div class="screen__status"><span>9:41</span><i>●●● ▮</i></div>
+  <p class="screen__hint">Hold steady, scanning…</p>
+  <div class="viewfinder"><div class="paper">
+    <p class="c">CORNER MARKET</p>
+    <p><span>Strawberries</span><span>3.49</span></p>
+    <p><span>Sourdough</span><span>2.95</span></p>
+    <p><span>Gouda 400g</span><span>4.79</span></p>
+    <p><span>Oat milk</span><span>2.19</span></p>
+    <p><span>Pasta 1kg</span><span>1.89</span></p>
+    <p><span>Coffee beans</span><span>8.99</span></p>
+    <p><span>Dish soap</span><span>2.49</span></p>
+    <hr /><p><span>TOTAL</span><span>26.79</span></p>
+  </div><div class="scanline"></div></div>
+  <div class="thumbs"><span></span><span></span></div>
+  <div class="shutter"></div>
+</div></div>
+            <div class="device phone phone--back phone--right" aria-hidden="true"><div class="screen"><div class="screen__status"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="screen__body">
+    <p class="screen__label">THIS WEEK</p>
+    <p class="screen__big">€84.20</p>
+    <p class="screen__sub">of your €120 weekly goal</p>
+    <div class="bar"><span style="width:70%"></span></div>
+    <div class="split">
+      <div class="screen__card"><span>Daily average</span><b>€12.03</b></div>
+      <div class="screen__card"><span>Receipts</span><b>5</b></div>
+    </div>
+    <div class="screen__card">
+      <div class="row"><span class="row__icon">🍓</span><span class="row__name">Fruits &amp; Vegetables</span><span class="row__amt">€21.40</span></div>
+      <div class="row"><span class="row__icon">🧀</span><span class="row__name">Dairy &amp; Eggs</span><span class="row__amt">€16.85</span></div>
+      <div class="row"><span class="row__icon">☕</span><span class="row__name">Coffee &amp; Tea</span><span class="row__amt">€12.98</span></div>
+      <div class="row"><span class="row__icon">🍭</span><span class="row__name">Snacks &amp; Candy</span><span class="row__amt">€9.30</span></div>
+      <div class="row"><span class="row__icon">🧴</span><span class="row__name">Household &amp; Care</span><span class="row__amt">€7.45</span></div>
+    </div>
+  </div>
+</div></div>
+            <div class="device phone phone--front" aria-hidden="true"><div class="screen"><div class="screen__status"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="screen__body">
+    <p class="screen__label">CORNER MARKET · TODAY</p>
+    <p class="screen__big">€26.79</p>
+    <p class="screen__sub">7 items in 6 categories</p>
+    <div class="screen__card">
+      <div class="row"><span class="row__icon">🍓</span><span class="row__name">Strawberries<small>Fruits &amp; Vegetables</small></span><span class="row__amt">€3.49</span></div>
+      <div class="row"><span class="row__icon">🥐</span><span class="row__name">Sourdough<small>Bakery</small></span><span class="row__amt">€2.95</span></div>
+      <div class="row"><span class="row__icon">🧀</span><span class="row__name">Gouda 400g<small>Dairy &amp; Eggs</small></span><span class="row__amt">€4.79</span></div>
+      <div class="row"><span class="row__icon">🧀</span><span class="row__name">Oat milk<small>Dairy &amp; Eggs</small></span><span class="row__amt">€2.19</span></div>
+      <div class="row"><span class="row__icon">🍝</span><span class="row__name">Pasta 1kg<small>Pasta &amp; Rice</small></span><span class="row__amt">€1.89</span></div>
+      <div class="row"><span class="row__icon">☕</span><span class="row__name">Coffee beans<small>Coffee &amp; Tea</small></span><span class="row__amt">€8.99</span></div>
+      <div class="row"><span class="row__icon">🧴</span><span class="row__name">Dish soap<small>Household &amp; Care</small></span><span class="row__amt">€2.49</span></div>
+    </div>
+  </div>
+</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <div class="shell">
+          <div class="how__head">
+            <p class="pill glass">How it works</p>
+            <h2 id="how-title">Three steps <em>to a clear budget.</em></h2>
+            <p class="how__lead">You didn't forget to track it. It was just buried in your receipts. SnapCart digs it out for you.</p>
+          </div>
+          <ol class="how__steps">
+            <li class="step glass">
+              <div class="step__text">
+                <span class="step__num">01</span>
+                <h3>Scan your receipt</h3>
+                <p>Point your camera at the receipt and tap. A long one? Take a few photos and SnapCart stitches them together. No typing.</p>
+              </div>
+              <div class="step__phone" aria-hidden="true"><div class="device"><div class="screen screen--scan"><div class="screen__status"><span>9:41</span><i>●●● ▮</i></div>
+  <p class="screen__hint">Hold steady, scanning…</p>
+  <div class="viewfinder"><div class="paper">
+    <p class="c">CORNER MARKET</p>
+    <p><span>Strawberries</span><span>3.49</span></p>
+    <p><span>Sourdough</span><span>2.95</span></p>
+    <p><span>Gouda 400g</span><span>4.79</span></p>
+    <p><span>Oat milk</span><span>2.19</span></p>
+    <p><span>Pasta 1kg</span><span>1.89</span></p>
+    <p><span>Coffee beans</span><span>8.99</span></p>
+    <p><span>Dish soap</span><span>2.49</span></p>
+    <hr /><p><span>TOTAL</span><span>26.79</span></p>
+  </div><div class="scanline"></div></div>
+  <div class="thumbs"><span></span><span></span></div>
+  <div class="shutter"></div>
+</div></div></div>
+            </li>
+            <li class="step glass">
+              <div class="step__text">
+                <span class="step__num">02</span>
+                <h3>AI does the sorting</h3>
+                <p>Every item lands in a category: fruit and veg, dairy, bakery, snacks, drinks and more. Check it, fix anything, done.</p>
+              </div>
+              <div class="step__phone" aria-hidden="true"><div class="device"><div class="screen"><div class="screen__status"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="screen__body">
+    <p class="screen__label">CORNER MARKET · TODAY</p>
+    <p class="screen__big">€26.79</p>
+    <p class="screen__sub">7 items in 6 categories</p>
+    <div class="screen__card">
+      <div class="row"><span class="row__icon">🍓</span><span class="row__name">Strawberries<small>Fruits &amp; Vegetables</small></span><span class="row__amt">€3.49</span></div>
+      <div class="row"><span class="row__icon">🥐</span><span class="row__name">Sourdough<small>Bakery</small></span><span class="row__amt">€2.95</span></div>
+      <div class="row"><span class="row__icon">🧀</span><span class="row__name">Gouda 400g<small>Dairy &amp; Eggs</small></span><span class="row__amt">€4.79</span></div>
+      <div class="row"><span class="row__icon">🧀</span><span class="row__name">Oat milk<small>Dairy &amp; Eggs</small></span><span class="row__amt">€2.19</span></div>
+      <div class="row"><span class="row__icon">🍝</span><span class="row__name">Pasta 1kg<small>Pasta &amp; Rice</small></span><span class="row__amt">€1.89</span></div>
+      <div class="row"><span class="row__icon">☕</span><span class="row__name">Coffee beans<small>Coffee &amp; Tea</small></span><span class="row__amt">€8.99</span></div>
+      <div class="row"><span class="row__icon">🧴</span><span class="row__name">Dish soap<small>Household &amp; Care</small></span><span class="row__amt">€2.49</span></div>
+    </div>
+  </div>
+</div></div></div>
+            </li>
+            <li class="step glass">
+              <div class="step__text">
+                <span class="step__num">03</span>
+                <h3>Stay on budget</h3>
+                <p>Set a weekly grocery goal and see where you stand, with daily, weekly and monthly averages at a glance.</p>
+              </div>
+              <div class="step__phone" aria-hidden="true"><div class="device"><div class="screen"><div class="screen__status"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="screen__body">
+    <p class="screen__label">THIS WEEK</p>
+    <p class="screen__big">€84.20</p>
+    <p class="screen__sub">of your €120 weekly goal</p>
+    <div class="bar"><span style="width:70%"></span></div>
+    <div class="split">
+      <div class="screen__card"><span>Daily average</span><b>€12.03</b></div>
+      <div class="screen__card"><span>Receipts</span><b>5</b></div>
+    </div>
+    <div class="screen__card">
+      <div class="row"><span class="row__icon">🍓</span><span class="row__name">Fruits &amp; Vegetables</span><span class="row__amt">€21.40</span></div>
+      <div class="row"><span class="row__icon">🧀</span><span class="row__name">Dairy &amp; Eggs</span><span class="row__amt">€16.85</span></div>
+      <div class="row"><span class="row__icon">☕</span><span class="row__name">Coffee &amp; Tea</span><span class="row__amt">€12.98</span></div>
+      <div class="row"><span class="row__icon">🍭</span><span class="row__name">Snacks &amp; Candy</span><span class="row__amt">€9.30</span></div>
+      <div class="row"><span class="row__icon">🧴</span><span class="row__name">Household &amp; Care</span><span class="row__amt">€7.45</span></div>
+    </div>
+  </div>
+</div></div></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="shell">
+          <div class="how__head">
+            <p class="pill glass">Features</p>
+            <h2 id="features-title" class="features__title">Small app. <em>Big picture.</em></h2>
+          </div>
+          <ul class="features__grid">
+            <li class="feature glass"><span class="feature__icon" aria-hidden="true">📸</span><h3>Multi-photo scans</h3><p>Long receipts fit in a few shots, read as one.</p></li>
+            <li class="feature glass"><span class="feature__icon" aria-hidden="true">🛒</span><h3>Grocery categories</h3><p>Eleven categories made for the supermarket, from coffee to cleaning.</p></li>
+            <li class="feature glass"><span class="feature__icon" aria-hidden="true">🎯</span><h3>Weekly goal</h3><p>Pick a budget for the week and watch it fill up as you shop.</p></li>
+            <li class="feature glass"><span class="feature__icon" aria-hidden="true">💱</span><h3>Your currency</h3><p>Euro, dollar, pound or any other currency you shop in.</p></li>
+            <li class="feature glass"><span class="feature__icon" aria-hidden="true">✍️</span><h3>Manual entries</h3><p>No receipt? Add a purchase by hand in seconds.</p></li>
+            <li class="feature glass"><span class="feature__icon" aria-hidden="true">🌗</span><h3>Light and dark</h3><p>Follows your iPhone, or pick the look you like.</p></li>
+          </ul>
+          <div class="how__cta">
+            <a class="btn btn--primary" href="#download">Get the app</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer__inner">
+        <span>© 2026 Jonatan De Vooght</span>
+        <nav aria-label="Footer">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="support.html">Support</a>
+          <a href="mailto:supportsnapcart@gmail.com">supportsnapcart@gmail.com</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="vendor/liquid-glass.js"></script>
+    <script src="main.js?v=1"></script>
+  </body>
+</html>
